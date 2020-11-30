@@ -1,1 +1,1 @@
-_Coming Soon(tm)_
+During a run, operators can increase / decrease the time left of the current task and freely select the next task to be run.
