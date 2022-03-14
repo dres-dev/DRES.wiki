@@ -5,11 +5,8 @@ The backend is written in Kotlin, hence requires a JVM, and the frontend is writ
 However, the entire setup process is Gradle based. To setup DRES, follow these steps:
 
 1. Clone or Download this repository
-2. Navigate to the [backend](backend/)
-3. Setup FFMpeg using Gradle `$> ./gradlew setupFFMpeg`
-4. Build the frontend using Gradle `$> ./gradlew deployFrontend`
-5. Build the backend using Gradle `$> ./gradlew distZip` (alternatively `$> ./gradlew distTar`)
-6. Extract and run the backend (it serves the frontend)
+2. Build DRES using Gradle `$> ./gradlew distZip` (alternatively `$> ./gradlew distTar`)
+3. **Updating DRES**: Pull from the repo and execute `$> ./gradlew clean distZip`.
 
 ## Configuration
 
