@@ -13,4 +13,7 @@ On the right-hand sidebar, there are useful articles about DRES.
 * [Run Management](./Run-Management), for those who operate competition runs
 * [Judgement](./Judgement), for judges reviewing submissions manually
 * [Submission Information](./Submissions), for those who develop submitting client systems
+* [Building a Client](./Building-a-Client), for those who want to build a participating client system from scratch
 * [Interaction Logging](./Interaction-Logging), for those who want to log the interactions that led to a submission
+* [Scoring](./Scoring), explanation of all scoring methods and their parameters
+* [Downloading Results](./Downloading-Results), for exporting scores and evaluation data after a run
