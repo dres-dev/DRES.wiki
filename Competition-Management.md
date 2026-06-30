@@ -1,63 +1,78 @@
-Using the CLI a new competition is easily created:
+# Competition Management
 
-```
-DRES> competition create -n NAME -d DESCRIPTION
-```
+Competition templates are created and managed from the DRES web UI. Log in with an administrator account and navigate to the **Evaluation Templates** section.
 
-Creates a (uniquely) named competition `NAME`, described by `DESCRIPTION`.
-
-Alternatively, a similar result can be achieved from the frontend UI.
-
-Then, using the frontend UI, a competition might be expaned by adding _teams_ (with users), _task types_, _task groups_ and _tasks_.
+A competition template is expanded by adding _teams_ (with users), _task types_, _task groups_, and _tasks_.
 
 ## Task Types
 
-A task type is basically an organisational or administrative template for a task (group).
-It defines which types of media items the task accepts, how its hints (aka _task description_) is built and its default duration.
-Additionally, scoring and other settings are performed on a task type level. For the large international evaluation campagns, VBS and LSC, DRES provides task type templates.
+A task type is an organisational template for a task group. It defines:
+- What types of media items the task accepts
+- How the query hints (task description) are built
+- The default duration
+- Scoring method and submission filters
 
-The settings are:
+For the large international evaluation campaigns (VBS, LSC), DRES provides built-in task type templates.
 
-```
-Target:
+### Target
 
-* JUDGEMENT - Human judges decide about the submissions
-* MULTIPLE_MEDIA_ITEMS - Multiple media items are accepted (i.e. multiple image items are targeted)
-* SINGLE_MEDIA_ITEM - A single media item is the target
-* SINGLE_MEDIA_SEGMENT - In case of video items, a sub segment of it is targeted
+Defines what a correct submission must identify:
 
-Task Components:
- 
-* EXTERNAL_IMAGE - Path to external image
-* EXTERNAL_VIDEO - Path to external video
-* IMAGE_ITEM - Image items from media collections
-* TEXT - Textual query hints
-* VIDEO_ITEM_SEGEMNT - Visual hints in form of a sub-segement of a video item from media collections.
+| Option | Description |
+|--------|-------------|
+| `JUDGEMENT` | Human judges decide whether each submission is correct |
+| `MULTIPLE_MEDIA_ITEMS` | Multiple media items are accepted as correct |
+| `SINGLE_MEDIA_ITEM` | A single media item is the target |
+| `SINGLE_MEDIA_SEGMENT` | A specific time segment within a video item is the target |
 
-Scoring:
+### Task Components
 
-* AVS - Scoring like in Ad-hoc Video Search from VBS. Teams score points for each correct unique video found, with a penalty per wrong submission per video.
-* KIS - Scoring like in Known Item Search from VBS. The score decreases the longer a team takes to find the correct item, with a penalty per wrong submission.
-* LEGACY_AVS - The previous AVS scoring formula, kept for backwards compatibility with older evaluation setups.
-* NOOP - No scoring. Useful for practice tasks or tasks where scoring is handled externally.
+Defines what query hints are shown to participants:
 
-Submission Filter
+| Option | Description |
+|--------|-------------|
+| `EXTERNAL_IMAGE` | Path to an external image file |
+| `EXTERNAL_VIDEO` | Path to an external video file |
+| `IMAGE_ITEM` | An image from a media collection |
+| `TEXT` | A textual query hint |
+| `VIDEO_ITEM_SEGMENT` | A video clip from a media collection |
 
-* NO_DUPLICATES - Does not allow duplicate submissions
-* ONCE_CORRECT_PER_TEAM - Only one correct submission per team allowed - any further are ignored
-* TEMPORAL_SUBMISSION - The temporal aspect realtive to the task time is important
+### Scoring
 
-Options
+| Option | Description |
+|--------|-------------|
+| `KIS` | Known Item Search scoring. Score decreases the longer a team takes to find the correct item, with a penalty per wrong submission. |
+| `AVS` | Ad-hoc Video Search scoring. Teams score points for each distinct correct video found, with a penalty per wrong submission per video. |
+| `LEGACY_AVS` | The previous AVS scoring formula, kept for backwards compatibility with older evaluation setups. |
+| `NOOP` | No scoring. Useful for practice tasks or tasks where scoring is handled externally. |
 
-* HIDDEN_RESULTS - Whether the submissions (wrong or correct) are shown in the viewer for everybody
-* MAP_TO_SEGMENT - Whether the submissions should internally be mapped to the known segments (see media collection for further info). This is usally desired.
-```
+### Submission Filters
 
-## Task Group
+| Option | Description |
+|--------|-------------|
+| `NO_DUPLICATES` | Duplicate submissions are rejected |
+| `ONCE_CORRECT_PER_TEAM` | Only the first correct submission per team counts; further correct submissions are ignored |
+| `TEMPORAL_SUBMISSION` | The temporal position of the submission relative to the task time is taken into account |
 
-A task group is a collection of tasks, all with the same task type. One can for example create a task type and create two groups for this type:
-One for testing and one for the actual competition
+### Options
 
-## Task
+| Option | Description |
+|--------|-------------|
+| `HIDDEN_RESULTS` | Submission results (correct or wrong) are not shown in the viewer to other participants |
+| `MAP_TO_SEGMENT` | Submissions are internally mapped to the nearest known video segment. Usually desired for video tasks. |
 
-A task has a name, a target media collection and a duration. One or more targets (based on task type settings) and one or more query descriptions (aka task hints). Start and end times are in seconds and automatically computed: For three hints, the first from the beginnin visible, the second after thirty seconds and the last after sixty seconds are set up as follows: first has neither start nor end set. Second has start set to 30 and last has start set to 60.
+## Task Groups
+
+A task group is a collection of tasks that all share the same task type. For example, you might create one task type and then two groups under it — one for a practice round and one for the actual competition.
+
+## Tasks
+
+A task has a name, a target media collection, and a duration. It also has one or more targets (depending on the task type) and one or more query hints.
+
+### Query Hint Timing
+
+By default, hints are revealed one at a time at equal intervals during the task. You can override this by setting explicit start times (in seconds from the beginning of the task):
+
+- A hint with no start time set is visible from the beginning.
+- A hint with `start = 30` becomes visible 30 seconds into the task.
+- A hint with `start = 60` becomes visible 60 seconds into the task.

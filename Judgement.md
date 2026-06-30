@@ -1,4 +1,4 @@
-## Judgement
+# Judgement
 
 For tasks with a `JUDGEMENT` target type, submissions are not automatically evaluated. Instead they are queued and a user with the `JUDGE` role reviews each one manually.
 

@@ -1,12 +1,24 @@
-When creating users via the CLI
+# User Management
+
+Users can be created via the CLI or the DRES web UI. There are four roles to choose from:
+
+| Role | Description |
+|------|-------------|
+| `ADMIN` | Also known as the DRES operator or evaluation operator. Has full privileges to manage all aspects of DRES. |
+| `JUDGE` | Can view a competition run and access the Judgement View to manually evaluate submissions. Cannot submit. |
+| `PARTICIPANT` | The standard competing user. Submits results to an evaluation run. Must be assigned to a team to submit. |
+| `VIEWER` | Read-only access. Can view ongoing competition runs but cannot interact with them. |
+
+### Creating a User via the CLI
 
 ```
 DRES> user create -u <username> -p <password> -r <role>
 ```
 
-or via the UI, there are four roles to chose from:
+For example, to create an administrator:
 
-* `ADMIN` - Also known as DRES operator / evaluation operator / competition operator. Has all the privileges to manage all the things in DRES
-* `JUDGE` - A special user who is able to view a competition (but cannot submit) and has the ability to view the Judgement View
-* `PARTICIPANT` - The most common user in DRES: A user that submits (using a dedicated system) to a competition. Must be in a team to be able to submit
-* `VIEWER` - The least privileged user: Can only vew ongoing competition runs
+```
+DRES> user create -u admin -p password -r ADMIN
+```
+
+Users can also be created and managed from the **User Management** section of the DRES web UI.

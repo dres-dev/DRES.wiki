@@ -4,12 +4,13 @@ On the right-hand sidebar, there are useful articles about DRES.
 
 ## User Guides
 
-* [Setup Guide](./setup-guide), for those who setup and deploy DRES
-* [Submission Information](./submissions), for those who develop submitting systems
-* [Interaction Logging Information](./Interaction-Logging), for those who'd like to also log their interaction that lead to a submission
-* [User Management](./user-management), for those who have to setup users
-* [Media Collection Management](./collection-management), for those who set up competitions, this is a preparatory step
-* [Competition Management](./competition-management), for those who set up competitions
-* [Run Management](./run-management), for those who run competitions
-
-
+* [Setup Guide](./Setup-Guide), for those who set up and deploy DRES
+* [Advanced Setup Options](./Advanced-Setup-Options), for HTTPS and other optional configuration
+* [Reverse Proxy Settings (nginx)](./Reverse-Proxy-Settings-nginx), for deployments behind a reverse proxy
+* [User Management](./User-Management), for those who need to manage users and roles
+* [Media Collection Management](./Collection-Management), for those who set up competitions — this is a preparatory step
+* [Competition Management](./Competition-Management), for those who create and configure competitions
+* [Run Management](./Run-Management), for those who operate competition runs
+* [Judgement](./Judgement), for judges reviewing submissions manually
+* [Submission Information](./Submissions), for those who develop submitting client systems
+* [Interaction Logging](./Interaction-Logging), for those who want to log the interactions that led to a submission

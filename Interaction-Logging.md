@@ -1,8 +1,8 @@
-## Interaction Logging
+# Interaction Logging
 
-Analogously to the VBS server, the logging of interaction sequences and complete result lists is supported. The specification of the messages can be found in the OpenAPI specifications.
+DRES supports logging of interaction sequences and complete result lists, following the VBS logging specification.
 
-Logs are submitted via POST to the following endpoints:
+Logs are submitted via HTTP POST with `Content-Type: application/json`:
 
 **Query / interaction log:**
 ```
@@ -15,3 +15,5 @@ POST http(s)://{server}/api/v2/log/result/{evaluationId}
 ```
 
 Authentication works the same way as for submissions — via session cookie or a `session` query parameter.
+
+The full message format is defined in the DRES OpenAPI specification, which is available on any running DRES instance.

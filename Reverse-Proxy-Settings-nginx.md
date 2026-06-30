@@ -1,5 +1,18 @@
-```
+# Reverse Proxy Settings (nginx)
 
+This page provides a sample nginx configuration for running DRES behind a reverse proxy with HTTPS.
+
+The configuration assumes:
+- DRES is running on `localhost:8080`
+- SSL certificates are managed by Certbot (Let's Encrypt)
+
+## Important: WebSocket Proxying
+
+The `/api/ws/run` location block is required for the real-time viewer updates to work. Without it, WebSocket connections will fail and the run viewer, judgement view, and submissions list will not update live.
+
+## Sample Configuration
+
+```nginx
 server {
   server_name HOST;
 
@@ -21,7 +34,7 @@ server {
   proxy_read_timeout 1h;
   send_timeout 1h;
 
-  # Required for viewer to have WS updates
+  # Required for WebSocket-based live updates in the viewer
   location /api/ws/run {
     proxy_pass http://localhost:8080;
 
@@ -37,5 +50,6 @@ server {
     proxy_cookie_path / "/; HttpOnly; secure; SameSite=None";
   }
 }
-
 ```
+
+See [Advanced Setup Options](./Advanced-Setup-Options) for instructions on generating SSL certificates with Let's Encrypt.

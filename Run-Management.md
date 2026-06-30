@@ -1,4 +1,4 @@
-## Run Management
+# Run Management
 
 A competition run is created from a competition template. Once created, it can be started and managed from the **Evaluation Runs** view in the DRES frontend.
 
@@ -30,7 +30,7 @@ The scoreboard displays team scores and updates live during a task. There are tw
 
 ### Score History
 
-The score history page (`/run/{evaluationId}/scores`) shows a time-series graph of how each team's score developed over the course of the competition. A scoreboard can be selected from the dropdown to switch between different score groupings.
+The score history page (`/evaluation/scores/{runId}`) shows a time-series graph of how each team's score developed over the course of the competition. A scoreboard can be selected from the dropdown to switch between different score groupings.
 
 ### Judgement
 

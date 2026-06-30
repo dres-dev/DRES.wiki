@@ -1,4 +1,4 @@
-## Submission
+# Submission
 
 Submissions are sent via HTTP POST to the following endpoint:
 
@@ -20,7 +20,9 @@ The session token can be found in the DRES UI under the User Profile (top-right 
 
 ### Request Body
 
-The request body must be JSON with the following structure:
+The request body must be JSON. Set the `Content-Type: application/json` header on the request.
+
+Structure:
 
 ```json
 {

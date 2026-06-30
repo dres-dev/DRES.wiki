@@ -1,95 +1,118 @@
 ## Setup
 
-DRES consists of two components: The [backend](backend/) and the [frontend](frontend/), each subdirectories of this repository.
-The backend is written in Kotlin, hence requires a JVM, and the frontend is written in Angular using Angular-CLI.
-However, the entire setup process is Gradle based. To setup DRES, follow these steps:
+DRES consists of two components: the backend and the frontend, each in subdirectories of this repository.
+The backend is written in Kotlin and requires a JVM. The frontend is written in Angular.
+The entire build process is Gradle based.
 
-1. Clone or Download this repository
-2. Build DRES using Gradle `$> ./gradlew distZip` (alternatively `$> ./gradlew distTar`)
-3. **Updating DRES**: Pull from the repo and execute `$> ./gradlew clean distZip`.
+### Building DRES
+
+```bash
+./gradlew distZip
+```
+
+or alternatively:
+
+```bash
+./gradlew distTar
+```
+
+### Updating DRES
+
+Pull the latest changes from the repository, then run:
+
+```bash
+./gradlew clean distZip
+```
 
 ## Configuration
 
-Both the backend and the frontend have several properties which can be configured using a json configuration file.
+Both the backend and the frontend have several properties which can be configured using a JSON configuration file.
 
 ### Backend Configuration
 
-The backend looks for a file named `config.json` at the location from where it is started. If this file is not found, default values are used for all configurable settings. To use a different configutation file, pass its path as the first parameter when starting the backend. The configuration file is structured as follows. All values are optional and overwrite the defaults listed below, if set.
+The backend looks for a file named `config.json` at the location from where it is started. If this file is not found, default values are used for all configurable settings. To use a different configuration file, pass its path as the first parameter when starting the backend. The configuration file is structured as follows. All values are optional and override the defaults listed below if set.
 
-```json5
-
+```json
 {
-  "httpPort":         8080,           //the port to be used for HTTP
-  "httpsPort":        8443,           //the port to be used for HTTPS, if enabled
-  "enableSsl":        true,           //specifies if HTTPS is supposed to be enabled. If set to true, HTTP connections will be upgraded
-  "keystorePath":     "keystore.jks", //path to the Java Key Store file to be used for the SSL certificate
-  "keystorePassword": "password",     //password for the Key Store file
-  "externalPath":     "./external",   //path for external media items
-  "dataPath":         "./data",       //path where the local database is to be stored
-  "cachePath":        "./cache"       //path where pre-rendered media items are to be stored
+  "httpPort":         8080,
+  "httpsPort":        8443,
+  "enableSsl":        true,
+  "keystorePath":     "keystore.jks",
+  "keystorePassword": "password",
+  "externalPath":     "./external",
+  "dataPath":         "./data",
+  "cachePath":        "./cache"
 }
-
 ```
+
+| Field | Default | Description |
+|-------|---------|-------------|
+| `httpPort` | `8080` | Port used for HTTP |
+| `httpsPort` | `8443` | Port used for HTTPS, if enabled |
+| `enableSsl` | `false` | If `true`, HTTP connections will be upgraded to HTTPS |
+| `keystorePath` | — | Path to the Java KeyStore file for the SSL certificate |
+| `keystorePassword` | — | Password for the KeyStore file |
+| `externalPath` | `./external` | Path for external media items |
+| `dataPath` | `./data` | Path where the local database is stored |
+| `cachePath` | `./cache` | Path where pre-rendered media items are cached |
+
+See [Advanced Setup Options](./Advanced-Setup-Options) for instructions on generating a KeyStore for HTTPS.
 
 ## First Steps
 
-Using the DRES CLI, the `help` command lists available commands and their usage. If one would like to know more about a certain command, use the argument `-h`.
-Following the first steps towards a successful installment of a (distributed) retrieval evaluation campagn. A prerequisit is the previous deployment, see [Setup](#setup) and a running DRES instance.
+The following steps walk through the initial setup of a DRES instance. The DRES CLI `help` command lists all available commands; use `-h` on any command for more detail.
 
 ### Create User
 
-Using the CLI, the following command creates your first _administrator_ user with the username `admin` and the password `password` (**Do not use this user in production**).
+Using the CLI, create your first administrator user:
 
 ```
 DRES> user create -u admin -p password -r ADMIN
 ```
 
-Additional users are required in order to perform an evaluation. At least one user per participating system instance
-(i.e. with `-r PARTICIPANT`). To simply have a user to view competitions, but otherwise not interact with the system, 
-we recommend to create a viewer user: `-r VIEWER`.
+> **Do not use this password in production.**
+
+Additional users are required to run an evaluation:
+- `-r PARTICIPANT` — a user that belongs to a competing team and submits results
+- `-r JUDGE` — a user that can manually judge submissions
+- `-r VIEWER` — a read-only user that can observe a run without interacting
+
+See [User Management](./User-Management) for more detail.
 
 ### Create Media Collection
 
-Again, using the CLI one can create the very first media collection, called `first`.
-This assumes you already have a folder with multimedia content for the collection at `path/to/media`.
-
+Create a media collection using the CLI:
 
 ```
-DRES> collection create -n first -d "A desription of the collection" -p path/to/media
+DRES> collection create -n first -d "A description of the collection" -p path/to/media
 ```
 
-Then, there are several ways to import the actual multimedia content. The easiest way (but might take a while) is to use the scan command:
+Then scan the folder to import media items:
 
 ```
-DRES> collection scan -c first -vt mp4
+DRES> collection scan -c first -vt mp4 -it jpg
 ```
 
-Obviously, for an image collection one would replace `-vt mp4` with `-it png` or `-it jpg`. For mixed collections, use both.
+Use `-vt` for video file extensions and `-it` for image file extensions. Both can be specified together for mixed collections.
 
-### Create Competition
+See [Media Collection Management](./Collection-Management) for the full process including importing video segment information.
 
-**Below instructions require an admin user and are performed in the UI** |
---------------------------------------------------------------------------
+### Create a Competition Template
 
-The next step is to create a competition. This is done using the web frontend of DRES.
-Using your browser, navigate to your DRES address and perform the login using the administrator user created previously.
+Competition templates are created and managed from the DRES web UI. Log in with your administrator account and navigate to the **Evaluation Templates** section.
 
-Then, navigate to _Competition Builder_ and create a new competition. Follow the instructions there.
+From there you can add task groups, task types, and individual tasks. See [Competition Management](./Competition-Management) for details.
 
-### Create Competition Run
+### Create a Competition Run
 
-A competiton serves as the template for one or more _competition runs_.
-Please keep in mind, that once a _run_ was created, changes on the competition are not reflected in the run.
+A competition template serves as the template for one or more competition runs. Once a run is created, changes to the template are not reflected in the run.
 
-Competition runs are created from the _Evaluation Runs_ view, where one uses the "+" button to create a new one.
-Both _SYNCHRONOUS_ and _ASYNCHRONOUS_ run types are supported.
+Competition runs are created from the **Evaluation Runs** view using the "+" button. Both _SYNCHRONOUS_ and _ASYNCHRONOUS_ run types are supported.
 
-In a non distributed setting, it might be desirable, that participants cannot view the actual run from the frontend,
-but require an external source for the query hints (e.g. a large monitor). This could be achieved by unchecking the corresponding option in the dialog.
+### Running the Competition
 
-### Runnig the competition
+As the competition operator, start the run, select a task, and start the task. Query hints are displayed to all viewers as configured once they are loaded (this may take a brief moment depending on the media type).
 
-As competition _operator_, one has to first start the run, then switch to a fitting task and ultimately start the task.
-Query hints are displayed as configured to all viewers, once they are all loaded (depending on the setup, this might take a breif moment).
-Viewers and participants are shown the message "_Waiting for host to start task_". In case this seems to take too long,
-the operator can switch to the admin view and force all participants to be ready, by clicking the red ones.
+Viewers and participants see the message _"Waiting for host to start task"_. If this persists, the operator can open the admin view and manually mark participants as ready.
+
+See [Run Management](./Run-Management) for more detail on operating a run.
