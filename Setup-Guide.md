@@ -81,8 +81,8 @@ Then, navigate to _Competition Builder_ and create a new competition. Follow the
 A competiton serves as the template for one or more _competition runs_.
 Please keep in mind, that once a _run_ was created, changes on the competition are not reflected in the run.
 
-Competition runs are created from the _Competitoin Runs_ view, where one uses the "+" button to create a new one.
-Currently (DRES v0.3.2), only _SYNCHRONOUS_ runs are supported, so please chose this option.
+Competition runs are created from the _Evaluation Runs_ view, where one uses the "+" button to create a new one.
+Both _SYNCHRONOUS_ and _ASYNCHRONOUS_ run types are supported.
 
 In a non distributed setting, it might be desirable, that participants cannot view the actual run from the frontend,
 but require an external source for the query hints (e.g. a large monitor). This could be achieved by unchecking the corresponding option in the dialog.

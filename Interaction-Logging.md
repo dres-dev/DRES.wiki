@@ -1,2 +1,17 @@
 ## Interaction Logging
-Analogously to the VBS server, the logging of interaction sequences and complete result lists is supported. The specification of the messages can be found in [this working document](https://www.overleaf.com/read/rppygxshvhrn) as well as the OpenApi specifications. The interaction/querying logs can be submittet to http(s)://{server}/log/query and the result logs can be sent to http(s)://{server}/log/result, both via POST.
+
+Analogously to the VBS server, the logging of interaction sequences and complete result lists is supported. The specification of the messages can be found in the OpenAPI specifications.
+
+Logs are submitted via POST to the following endpoints:
+
+**Query / interaction log:**
+```
+POST http(s)://{server}/api/v2/log/query/{evaluationId}
+```
+
+**Result log:**
+```
+POST http(s)://{server}/api/v2/log/result/{evaluationId}
+```
+
+Authentication works the same way as for submissions — via session cookie or a `session` query parameter.

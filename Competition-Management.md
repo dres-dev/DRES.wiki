@@ -36,8 +36,10 @@ Task Components:
 
 Scoring:
 
-* AVS - Scoring like in Ad-hoc Video Search form VBS
-* KIS - Scoring like in Known Item Search from VBS
+* AVS - Scoring like in Ad-hoc Video Search from VBS. Teams score points for each correct unique video found, with a penalty per wrong submission per video.
+* KIS - Scoring like in Known Item Search from VBS. The score decreases the longer a team takes to find the correct item, with a penalty per wrong submission.
+* LEGACY_AVS - The previous AVS scoring formula, kept for backwards compatibility with older evaluation setups.
+* NOOP - No scoring. Useful for practice tasks or tasks where scoring is handled externally.
 
 Submission Filter
 
