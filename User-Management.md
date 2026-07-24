@@ -22,3 +22,19 @@ DRES> user create -u admin -p password -r ADMIN
 ```
 
 Users can also be created and managed from the **User Management** section of the DRES web UI.
+
+### Other CLI Subcommands
+
+The `user` command supports more than `create`:
+
+| Subcommand | Description |
+|------------|-------------|
+| `user create -u -p -r` | Create a new user |
+| `user update` | Update an existing user's password or role |
+| `user delete` (aliases: `remove`, `rm`, `drop`) | Delete a user |
+| `user list` (alias: `ls`) | List all users |
+| `user roles` | List available roles |
+| `user export` | Export users to a file |
+| `user import` | Import users from a file |
+
+Use `-h` on any subcommand for its specific options.

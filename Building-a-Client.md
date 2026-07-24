@@ -71,7 +71,7 @@ To find the evaluation ID your team is currently competing in:
 GET http(s)://{server}/api/v2/client/evaluation/list
 ```
 
-This returns the list of evaluations your user has access to. The `evaluationId` from this response is what you pass to the submission endpoint.
+This returns the list of evaluations your user has access to. The `id` field from each entry in this response is what you pass as `{evaluationId}` to the submission endpoint.
 
 To get information about the currently active task (name, duration, time remaining):
 

@@ -8,9 +8,11 @@ The configuration assumes:
 
 ## Important: WebSocket Proxying
 
-The `/api/ws/run` location block is required for the real-time viewer updates to work. Without it, WebSocket connections will fail and the run viewer, judgement view, and submissions list will not update live.
+**Not yet active:** the `/api/ws/run` endpoint below is part of ongoing work (`pr/reintroduce-websockets-2`) and is not registered on the current release — the block is safe to include ahead of time but has no effect yet. Until that lands, live viewer updates work over plain HTTP polling through the `location /` block, and this section can be omitted. Once merged, this block will be required for the real-time viewer updates to work: without it, WebSocket connections would fail and the run viewer, judgement view, and submissions list would not update live.
 
 ## Sample Configuration
+
+Replace the `SOME/PATH` placeholders below with the actual paths Certbot prints after issuing the certificate (typically under `/etc/letsencrypt/live/<domain>/`).
 
 ```nginx
 server {

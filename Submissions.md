@@ -1,4 +1,4 @@
-# Submission
+# Submissions
 
 Submissions are sent via HTTP POST to the following endpoint:
 

@@ -30,18 +30,20 @@ Both the backend and the frontend have several properties which can be configure
 
 ### Backend Configuration
 
-The backend looks for a file named `config.json` at the location from where it is started. If this file is not found, default values are used for all configurable settings. To use a different configuration file, pass its path as the first parameter when starting the backend. The configuration file is structured as follows. All values are optional and override the defaults listed below if set.
+The backend does **not** search the current directory for a config file. Configuration is only read if you pass a path to it as the first parameter when starting the backend; without an argument, all settings use their built-in defaults. The configuration file is structured as follows. All values are optional and override the defaults listed below if set — unknown keys are silently ignored, so check field names and nesting carefully.
 
 ```json
 {
-  "httpPort":         8080,
-  "httpsPort":        8443,
-  "enableSsl":        true,
-  "keystorePath":     "keystore.jks",
-  "keystorePassword": "password",
-  "externalPath":     "./external",
-  "dataPath":         "./data",
-  "cachePath":        "./cache"
+  "httpPort":              8080,
+  "httpsPort":             8443,
+  "enableSsl":             true,
+  "keystorePath":          "keystore.jks",
+  "keystorePassword":      "password",
+  "externalMediaLocation": "./external",
+  "dataPath":              "./data",
+  "cache": {
+    "cachePath": "./cache"
+  }
 }
 ```
 
@@ -49,12 +51,18 @@ The backend looks for a file named `config.json` at the location from where it i
 |-------|---------|-------------|
 | `httpPort` | `8080` | Port used for HTTP |
 | `httpsPort` | `8443` | Port used for HTTPS, if enabled |
-| `enableSsl` | `false` | If `true`, HTTP connections will be upgraded to HTTPS |
-| `keystorePath` | — | Path to the Java KeyStore file for the SSL certificate |
-| `keystorePassword` | — | Password for the KeyStore file |
-| `externalPath` | `./external` | Path for external media items |
+| `enableSsl` | `true` | If `true`, HTTPS is enabled on `httpsPort`. Note that `httpPort` remains active at the same time — enabling SSL does not disable plain HTTP. |
+| `keystorePath` | `keystore.jks` | Path to the Java KeyStore file for the SSL certificate |
+| `keystorePassword` | `password` | Password for the KeyStore file |
+| `externalMediaLocation` | `./external` | Path for external media items |
 | `dataPath` | `./data` | Path where the local database is stored |
-| `cachePath` | `./cache` | Path where pre-rendered media items are cached |
+| `cache.cachePath` | `./cache` | Path where pre-rendered media items are cached (nested under a `cache` object; see below) |
+
+The `cache` object also accepts `cleanupIntervalMs`, `evictionThresholdMs`, `maxRenderingThreads`, `ffmpegPath`, `logoMaxSize`, `previewImageMaxSize`, and `previewVideoMaxSize` — see `CacheConfig.kt` for current defaults.
+
+The frontend has its own configuration at `frontend/src/config.json` (`endpoint.host`, `endpoint.port`, `endpoint.tls`, `effects.mute`), built into the bundle via `./gradlew packageFrontend -DincludeConfig`. Its `endpoint.tls` flag should match the backend's `enableSsl`.
+
+Run `dres config` from the CLI to print the actively resolved configuration, including the resolved FFmpeg path and other cache settings (note: it does not print the resolved cache directory path itself).
 
 See [Advanced Setup Options](./Advanced-Setup-Options) for instructions on generating a KeyStore for HTTPS.
 
@@ -99,7 +107,7 @@ See [Media Collection Management](./Collection-Management) for the full process 
 
 ### Create a Competition Template
 
-Competition templates are created and managed from the DRES web UI. Log in with your administrator account and navigate to the **Evaluation Templates** section.
+Competition templates are created and managed from the DRES web UI. Log in with your administrator account and navigate to the **Evaluation Template Builder** section.
 
 From there you can add task groups, task types, and individual tasks. See [Competition Management](./Competition-Management) for details.
 

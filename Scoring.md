@@ -40,12 +40,15 @@ Used for tasks where participants must find as many relevant videos as possible 
 **How it works:**
 - Teams are rewarded for each distinct correct video they find.
 - Wrong submissions for a given video reduce the score for that video.
+- Videos where the team submitted only wrong answers and **never found the correct item** also subtract a penalty — it is not limited to penalizing wrong submissions made before an eventual correct one.
 - The final score is normalised by the total number of distinct correct videos found across all teams.
 
 **Formula (per team):**
 
 ```
-score = max(0, Σ over each video: (1 - wrongSubmissionsForVideo × penalty)) / totalCorrectVideos × maxPointsPerTask
+score = max(0, Σ over correctly-found videos: (1 - wrongSubmissionsForVideo × penalty)
+             + Σ over videos never found correctly: (wrongSubmissionsForVideo × -penalty))
+        / totalCorrectVideos × maxPointsPerTask
 ```
 
 **Default parameters:**

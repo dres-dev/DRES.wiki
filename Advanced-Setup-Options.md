@@ -21,8 +21,8 @@ cat /etc/letsencrypt/live/<domain>/*.pem > fullchain.pem
 openssl pkcs12 -export -out fullchain.pkcs12 -in fullchain.pem
 
 # 4. Create an empty KeyStore (keytool requires an existing file to import into)
-keytool -genkey -keyalg RSA -alias sfdcsec -keystore keystore.jks
-keytool -delete -alias sfdcsec -keystore keystore.jks
+keytool -genkey -keyalg RSA -alias dres -keystore keystore.jks
+keytool -delete -alias dres -keystore keystore.jks
 
 # 5. Import the certificate into the KeyStore
 keytool -v -importkeystore -srckeystore fullchain.pkcs12 -destkeystore keystore.jks -deststoretype JKS
@@ -41,6 +41,12 @@ Once the KeyStore is generated, update `config.json` to point to it:
 ```
 
 See [Setup Guide](./Setup-Guide#backend-configuration) for all configuration options.
+
+**Note:** enabling `enableSsl` does not disable plain HTTP — both `httpPort` and `httpsPort` remain active simultaneously. If you want to force HTTPS only, that needs to be handled at the reverse proxy level (see below).
+
+Also remember to set the matching `endpoint.tls` flag in the frontend's own `frontend/src/config.json`, or the frontend will not talk to the backend correctly over HTTPS.
+
+There is also an `enableHttp3` config field — it exists in the config schema but is not yet implemented; setting it has no effect.
 
 ### Reverse Proxy
 

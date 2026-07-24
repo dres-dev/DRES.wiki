@@ -1,6 +1,6 @@
 # Competition Management
 
-Competition templates are created and managed from the DRES web UI. Log in with an administrator account and navigate to the **Evaluation Templates** section.
+Competition templates are created and managed from the DRES web UI. Log in with an administrator account and navigate to the **Evaluation Template Builder** section. They can also be managed via the CLI (`template create/delete/copy/rename/list/show/prepare/export/import`).
 
 A competition template is expanded by adding _teams_ (with users), _task types_, _task groups_, and _tasks_.
 
@@ -20,10 +20,11 @@ Defines what a correct submission must identify:
 
 | Option | Description |
 |--------|-------------|
+| `MEDIA_ITEM` | A single media item is the target |
+| `MEDIA_ITEM_TEMPORAL_RANGE` | A specific time segment within a video item is the target |
 | `JUDGEMENT` | Human judges decide whether each submission is correct |
-| `MULTIPLE_MEDIA_ITEMS` | Multiple media items are accepted as correct |
-| `SINGLE_MEDIA_ITEM` | A single media item is the target |
-| `SINGLE_MEDIA_SEGMENT` | A specific time segment within a video item is the target |
+| `JUDGEMENT_WITH_VOTE` | Non-judge users vote on submissions (audience/crowd voting); see [Judgement](./Judgement) |
+| `TEXT` | A free-text target, matched against the submitted text |
 
 ### Task Components
 
@@ -51,8 +52,14 @@ Defines what query hints are shown to participants:
 | Option | Description |
 |--------|-------------|
 | `NO_DUPLICATES` | Duplicate submissions are rejected |
-| `ONCE_CORRECT_PER_TEAM` | Only the first correct submission per team counts; further correct submissions are ignored |
+| `LIMIT_CORRECT_PER_TEAM` | Only the first correct submission per team counts; further correct submissions are ignored |
+| `LIMIT_WRONG_PER_TEAM` | Limits how many wrong submissions a team may make |
+| `LIMIT_TOTAL_PER_TEAM` | Limits the total number of submissions a team may make |
+| `LIMIT_CORRECT_PER_MEMBER` | Limits correct submissions per individual team member |
 | `TEMPORAL_SUBMISSION` | The temporal position of the submission relative to the task time is taken into account |
+| `TEXTUAL_SUBMISSION` | Submission is validated as free text |
+| `ITEM_SUBMISSION` | Submission is validated as a media item reference |
+| `MINIMUM_TIME_GAP` | Enforces a minimum time gap between successive submissions from the same team |
 
 ### Options
 
@@ -60,6 +67,7 @@ Defines what query hints are shown to participants:
 |--------|-------------|
 | `HIDDEN_RESULTS` | Submission results (correct or wrong) are not shown in the viewer to other participants |
 | `MAP_TO_SEGMENT` | Submissions are internally mapped to the nearest known video segment. Usually desired for video tasks. |
+| `PROLONG_ON_SUBMISSION` | Extends the task's duration if a submission arrives within a certain time of the task ending |
 
 ## Task Groups
 
@@ -71,7 +79,7 @@ A task has a name, a target media collection, and a duration. It also has one or
 
 ### Query Hint Timing
 
-By default, hints are revealed one at a time at equal intervals during the task. You can override this by setting explicit start times (in seconds from the beginning of the task):
+By default, a hint with no explicit start time is shown from the very start of the task (offset 0) — hints are not automatically spread across the task duration. You can control timing by setting explicit start times (in seconds from the beginning of the task):
 
 - A hint with no start time set is visible from the beginning.
 - A hint with `start = 30` becomes visible 30 seconds into the task.

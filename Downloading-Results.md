@@ -43,9 +43,19 @@ This is useful for post-hoc analysis or archiving a completed run.
 
 ---
 
+## Full Template Export
+
+Downloads the evaluation's template structure (task groups, task types, tasks) as JSON.
+
+```
+GET /api/v2/download/template/{templateId}
+```
+
+---
+
 ## Authentication
 
-Both endpoints require an admin session. Authenticate via session cookie or pass a `session` query parameter:
+Both endpoints accept either an admin or a participant session — they are not admin-only. Authenticate via session cookie or pass a `session` query parameter:
 
 ```
 GET /api/v2/download/evaluation/{evaluationId}/scores?session={sessionToken}
